@@ -4,8 +4,6 @@ API REST para **cadastrar salas** e **gerenciar reservas**. Ela impede reservas 
 
 Feita com **Java 17+, Spring Boot 3, Spring Data JPA, Spring Security (HTTP Basic), Flyway e PostgreSQL**.
 
-> O código é comentado para servir de **material de consulta**. Cada classe explica **o que** faz e **por que** foi feita assim.
-
 ---
 
 ## Sumário
