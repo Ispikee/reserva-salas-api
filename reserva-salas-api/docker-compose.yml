@@ -1,0 +1,24 @@
+# =====================================================================
+# OPCIONAL: sobe um PostgreSQL vazio com Docker, já com o banco criado.
+#   Subir:   docker compose up -d
+#   Parar:   docker compose down
+#   Zerar o banco (apagar tudo e começar do zero):  docker compose down -v
+#
+# Se você já tem o PostgreSQL instalado na máquina, NÃO precisa disto:
+# basta criar o banco "reserva_salas" (ver README).
+# =====================================================================
+services:
+  postgres:
+    image: postgres:16
+    container_name: reserva-salas-postgres
+    environment:
+      POSTGRES_DB: reserva_salas      # cria o banco (vazio) automaticamente
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados_postgres:/var/lib/postgresql/data
+
+volumes:
+  dados_postgres:

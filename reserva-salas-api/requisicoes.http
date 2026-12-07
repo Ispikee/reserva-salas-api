@@ -1,0 +1,110 @@
+### =====================================================================
+### requisicoes.http - Todas as requisições da API prontas para disparar
+### ---------------------------------------------------------------------
+### Abre e executa direto no IntelliJ IDEA (Ultimate) ou no VS Code com a
+### extensão "REST Client" (clique em "Send Request" acima de cada uma).
+### Também serve de "cola" para montar as requisições no Postman/Insomnia.
+###
+### Autenticação HTTP Basic: usuário "avaliador", senha "senai123".
+### =====================================================================
+
+@baseUrl = http://localhost:8080
+
+### 1. Status (público, sem autenticação) -> 200
+GET {{baseUrl}}/status
+
+### Sem credenciais -> 401
+GET {{baseUrl}}/salas
+
+### 2. Cadastrar sala -> 201
+POST {{baseUrl}}/salas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "nome": "Sala de Reuniões 1",
+  "localizacao": "Bloco A - Segundo andar",
+  "capacidade": 12,
+  "ativa": true
+}
+
+### 2. Cadastrar segunda sala -> 201
+POST {{baseUrl}}/salas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "nome": "Auditório Principal",
+  "localizacao": "Bloco B - Térreo",
+  "capacidade": 80,
+  "ativa": true
+}
+
+### 3. Listar salas -> 200
+GET {{baseUrl}}/salas
+Authorization: Basic avaliador senai123
+
+### 4. Buscar sala por id -> 200 (ou 404)
+GET {{baseUrl}}/salas/1
+Authorization: Basic avaliador senai123
+
+### 5. Cadastrar reserva -> 201
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "Maria da Silva",
+  "emailResponsavel": "maria.silva@email.com",
+  "quantidadeParticipantes": 10,
+  "dataHoraInicio": "2026-12-10T14:00:00",
+  "dataHoraFim": "2026-12-10T16:00:00",
+  "finalidade": "Reunião de planejamento",
+  "salaId": 1
+}
+
+### 5. Reserva conflitante (mesma sala, 15h-17h) -> 409
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "João Souza",
+  "emailResponsavel": "joao@email.com",
+  "quantidadeParticipantes": 5,
+  "dataHoraInicio": "2026-12-10T15:00:00",
+  "dataHoraFim": "2026-12-10T17:00:00",
+  "finalidade": "Treinamento",
+  "salaId": 1
+}
+
+### 6. Listar reservas -> 200
+GET {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+
+### 6. Listar reservas com filtros -> 200
+GET {{baseUrl}}/reservas?salaId=1&status=AGENDADA
+Authorization: Basic avaliador senai123
+
+### 7. Buscar reserva por id -> 200 (ou 404)
+GET {{baseUrl}}/reservas/1
+Authorization: Basic avaliador senai123
+
+### 8. Atualizar reserva -> 200
+PUT {{baseUrl}}/reservas/1
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "Maria da Silva",
+  "emailResponsavel": "maria.silva@email.com",
+  "quantidadeParticipantes": 8,
+  "dataHoraInicio": "2026-12-10T15:00:00",
+  "dataHoraFim": "2026-12-10T17:00:00",
+  "finalidade": "Reunião de acompanhamento",
+  "salaId": 2
+}
+
+### 9. Cancelar reserva -> 200 (de novo -> 409)
+PATCH {{baseUrl}}/reservas/1/cancelamento
+Authorization: Basic avaliador senai123
